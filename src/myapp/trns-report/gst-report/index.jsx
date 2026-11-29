@@ -18,7 +18,7 @@ const GstReport = () => {
   const { rows, loading, refetch, search } = useTransactions({
     fromDate,
     toDate,
-    initialPerPage: 100000000000
+    initialPerPage: 10000000000000000
   });
 
   // Format currency in Indian format
@@ -138,7 +138,7 @@ const GstReport = () => {
     const worksheetData = [];
 
     // Add headers: User ID, then each service's Amount and Charges
-    const headerRow = ['User ID'];
+    const headerRow = ['User ID', 'User Name'];
     services.forEach((service) => {
         headerRow.push(`${getServiceLabel(service)} Amount`);
         headerRow.push(`${getServiceLabel(service)} Charges`);
