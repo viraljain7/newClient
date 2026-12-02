@@ -96,7 +96,7 @@ export const makePayoutTxn = async (payout_id, txnid, amount, mode) => {
   formData.append('purpose','bank transfer' );
 
 
-  const res = await api.post('/service/dmt', formData);
+  const res = await api.post('/v3/service/payout/payout/initiate', formData);
 
   return res.data;
 };

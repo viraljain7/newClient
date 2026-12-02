@@ -55,8 +55,8 @@ export default function BeniListTable({ payoutUser, setLoading, setPayoutUser })
             <TableRow sx={{ bgcolor: '#f3f4f6' }}>
               <TableCell>ID</TableCell>
               <TableCell>Beneficiary Name</TableCell>
-              <TableCell>Account Number</TableCell>
               <TableCell>Bank Name</TableCell>
+              <TableCell>Account Number</TableCell>
               <TableCell>IFSC</TableCell>
               <TableCell>Email</TableCell>
               <TableCell>Bene Code</TableCell>
