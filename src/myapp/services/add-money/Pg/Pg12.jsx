@@ -37,7 +37,7 @@ function Pg12() {
       formData.append('amount', finalAmount);
       formData.append('redirectUrl', surlWithParams);
       formData.append('txnid', newTxnId);
-      formData.append("settlement_type", "t1");
+      formData.append("settlement_type", "instant");
 
       const res = await api.post('/service/payin/pg14', formData, {
         headers: {
@@ -80,7 +80,7 @@ function Pg12() {
         <CardContent sx={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
           {/* Title */}
           <Typography variant="h5" fontWeight={700} textAlign="center">
-            Silver 5 (T+1 Settlement)
+            Silver 5 
           </Typography>
 
           {/* Amount Field */}

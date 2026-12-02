@@ -86,6 +86,16 @@ export default function RTScreen() {
       serviceCode: 'domesticrem'
     },
 
+      {
+      title: 'Payout 2',
+      subtitle: 'Instant Transfer',
+      icon: <SendOutlined />,
+      color: '#2563eb',
+      bg: 'linear-gradient(135deg,#eff6ff,#dbeafe)',
+      redirect: '/services/payout2',
+      serviceCode: 'nixafin_v3'
+    },
+
     {
       title: 'Credit Card',
       subtitle: 'Bill Payments',

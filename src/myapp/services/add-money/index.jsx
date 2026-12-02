@@ -90,7 +90,7 @@ const serviceGroups = [
 
 
   {
-    title: 'Silver 5 (T+1 Settlement)',
+    title: 'Silver 5',
     providertype: 'premiumfeeflexpg6',
     redirect: 'payment12'
   },

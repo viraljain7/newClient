@@ -17,6 +17,8 @@ import FetchBBPSBillPage from '../pages/services/FetchBBPSBillPage';
 import BBPSPage2 from '../pages/services/BBPSPage2';
 import FetchBBPSBillPage2 from '../pages/services/FetchBBPSBillPage2';
 import PayoutPage from '../pages/services/PayoutPage';
+import PayoutPage2 from '../pages/services/PayoutPage2';
+
 import RupayUpiLoadWalletPage from '../pages/services/RupayUpiLoadWalletPage';
 import { ProtectedRoute } from './ProtectedRoute';
 import SetSchemePage from '../pages/master/SetSchemePage';
@@ -677,6 +679,14 @@ const MainRoutes = {
       element: (
         <ProtectedRoute roles={['Retailer']} serviceCode="domesticrem">
           <PayoutPage />
+        </ProtectedRoute>
+      )
+    },
+        {
+      path: 'services/payout2',
+      element: (
+        <ProtectedRoute roles={['Retailer']} serviceCode="domesticrem">
+          <PayoutPage2 />
         </ProtectedRoute>
       )
     },

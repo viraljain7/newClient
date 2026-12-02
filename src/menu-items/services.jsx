@@ -49,6 +49,15 @@ const Services = {
 
       icon: SendOutlined
     },
+      {
+      id: 'payout2',
+      title: 'Payout 2',
+      type: 'item',
+      url: '/services/payout2', // ← fixed
+      roles: ['Retailer'],
+      serviceCode: 'nixafin_v3',
+      icon: SendOutlined
+    },
     {
       id: 'rupay-upi',
       title: 'RupayUpi',
