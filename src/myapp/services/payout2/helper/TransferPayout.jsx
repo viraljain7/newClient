@@ -22,7 +22,7 @@ function TransferPayout({ open, onClose, userData, setLoading }) {
   useEffect(() => {
     if (userData) {
       setForm({
-        id:userData.id||"",
+        id: userData.id || '',
         bank: userData.bankname || '',
         ifsc: userData.ifsccode || '',
         account: userData.accountno || '',
@@ -35,43 +35,54 @@ function TransferPayout({ open, onClose, userData, setLoading }) {
 
   const handleSubmit = async () => {
     setLoading(true);
-    const newTxnId = `T${user?.id}${Date.now()}`;
 
-    const { id, bank, ifsc, account, name, transferType, amount } = form;
+    try {
+      const newTxnId = `T${user?.id}${Date.now()}`;
 
-    if (!bank || !ifsc || !account || !name || !transferType || !amount || !id) {
-      toast.error('All fields are required');
+      const { id, bank, ifsc, account, name, transferType, amount } = form;
+
+      if (!bank || !ifsc || !account || !name || !transferType || !amount || !id) {
+        toast.error('All fields are required');
+        setLoading(false);
+        return;
+      }
+
+      if (Number(amount) <= 0) {
+        toast.error('Enter valid amount');
+        setLoading(false);
+
+        return;
+      }
+
+      const res = await makePayoutTxn(id, newTxnId, Number(amount), transferType);
+
+
+      if (res.statuscode === 'TXP') {
+        toast.success(res.message);
+
+        onClose();
+        setForm({
+          id: '',
+          bank: '',
+          ifsc: '',
+          account: '',
+          name: '',
+          transferType: '',
+          amount: ''
+        });
+      } else {
+        toast.error(res.message);
+      }
+    } catch (error) {
+      console.error('Transfer Error:', error);
+      toast.error(
+        error?.response?.data?.message ||
+          error?.message ||
+          'Something went wrong'
+      );
+    } finally {
       setLoading(false);
-      return;
     }
-
-    if (Number(amount) <= 0) {
-      toast.error('Enter valid amount');
-      setLoading(false);
-
-      return;
-    }
-
-    const res = await makePayoutTxn(id, newTxnId, Number(amount), transferType);
-
-    if (res.statuscode === 'TXN') {
-      toast.success(res.message);
-
-      onClose();
-      setForm({
-        id: '',
-        bank: '',
-        ifsc: '',
-        account: '',
-        name: '',
-        transferType: '',
-        amount: ''
-      });
-    } else {
-      toast.error(res.message);
-    }
-
-    setLoading(false);
   };
 
   return (

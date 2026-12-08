@@ -1,129 +1,42 @@
-import { useEffect, useState } from 'react';
-import { fetchTransactions } from './TransactionApi';
-import { DEFAULT_PER_PAGE } from '../../../../shared/Constants';
+import { useCallback, useEffect, useState } from 'react';
+import { getUserWiseSummaryReport } from './TransactionApi';
 
-export function useTransactions({
+export const useTransactions = ({
   fromDate,
   toDate,
-  initialPerPage = DEFAULT_PER_PAGE,
-  search: initialSearch = '',
-  filters: initialFilters = {}
-}) {
-  // -------------------- STATE --------------------
+  userId = ''
+}) => {
   const [rows, setRows] = useState([]);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [error, setError] = useState('');
 
-  const [page, setPage] = useState(1);
-  const [perPage, setPerPage] = useState(initialPerPage);
-
-  const [search, setSearch] = useState(initialSearch);
-  const [filters, setFilters] = useState(initialFilters);
-
-  const [summary, setSummary] = useState(null);
-
-  const [pagination, setPagination] = useState({
-    currentPage: 1,
-    lastPage: 1,
-    perPage: initialPerPage,
-    total: 0
-  });
-
-  // -------------------- FETCH FUNCTION --------------------
-  const fetchData = async () => {
+  const refetch = useCallback(async () => {
     setLoading(true);
-    setError(null);
+    setError('');
 
     try {
-      const res = await fetchTransactions({
+      const data = await getUserWiseSummaryReport({
         fromDate,
         toDate,
-        page,
-        perPage,
-        search,
-        filters
+        userId
       });
 
-      const body = res.data;
-
-      // set table data
-      setRows(body?.data || []);
-
-      // set pagination
-      setPagination({
-        currentPage: body.pagination.current_page,
-        lastPage: body.pagination.last_page,
-        perPage: body.pagination.per_page,
-        total: body.pagination.total
-      });
-
-      setSummary(body?.summary || null);
+      setRows(Array.isArray(data) ? data : []);
     } catch (err) {
-      setError(err?.response?.data?.message || err.message || 'Failed to load transactions');
+      setRows([]);
+      setError(
+        err.response?.data?.message ||
+          err.message ||
+          'Unable to fetch the report.'
+      );
     } finally {
       setLoading(false);
     }
-  };
+  }, [fromDate, toDate, userId]);
 
-  // -------------------- AUTO FETCH --------------------
   useEffect(() => {
-    fetchData();
-  }, [page, perPage, search, filters, fromDate, toDate]);
+    refetch();
+  }, [refetch]);
 
-  // -------------------- ACTIONS --------------------
-
-  // change page
-  const handleSetPage = (newPage) => {
-    setPage(newPage);
-  };
-
-  // change rows per page
-  const handleSetPerPage = (newPerPage) => {
-    setPerPage(newPerPage);
-    setPage(1);
-  };
-
-  // search
-  const handleSetSearch = (value) => {
-    setSearch(value);
-    setPage(1);
-  };
-
-  // filters
-  const handleSetFilters = (newFilters) => {
-    setFilters(newFilters);
-    setPage(1);
-  };
-
-  // manual refresh
-  // const refetch = () => {
-  //   fetchData();
-  // };
-
-  const refetch = () => {
-    setFilters({}); // clear all filters
-    setSearch(''); // clear search
-    setPage(1);
-    setPerPage(initialPerPage);
-    // go to first page
-  };
-
-  // -------------------- RETURN --------------------
-  return {
-    rows,
-    loading,
-    error,
-    pagination,
-
-    setPage: handleSetPage,
-    setPerPage: handleSetPerPage,
-    setSearch: handleSetSearch,
-    setFilters: handleSetFilters,
-    refetch,
-
-    filters,
-    search,
-
-    summary
-  };
-}
+  return { rows, loading, error, refetch };
+};

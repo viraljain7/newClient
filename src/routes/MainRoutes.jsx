@@ -685,7 +685,7 @@ const MainRoutes = {
         {
       path: 'services/payout2',
       element: (
-        <ProtectedRoute roles={['Retailer']} serviceCode="domesticrem">
+        <ProtectedRoute roles={['Retailer']} serviceCode="nixafin_v3">
           <PayoutPage2 />
         </ProtectedRoute>
       )
