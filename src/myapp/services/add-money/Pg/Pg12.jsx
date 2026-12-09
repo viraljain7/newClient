@@ -21,10 +21,7 @@ function Pg12() {
       toast.error('Amount must be greater than 100');
       return;
     }
-      if (finalAmount > 90000) {
-      toast.error('Amount must be less than or equal to 90000');
-      return;
-    }
+  
 
     const newTxnId = `T${user?.id || '00'}${Date.now()}`;
     const surlWithParams = `${window.location.origin}/invoice/${newTxnId}`;
