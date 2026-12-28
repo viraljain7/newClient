@@ -20,7 +20,7 @@ const TxnDetails = ({ data }) => {
     return <>{`Name: ${optional1 || "NA"}`}<br />{`VPA: ${optional3 || "NA"}`}</>;
 
   // Money Transfer variants
-  if (["mtb", "qrmtb", "dmt"].includes(product))
+  if (["mtb", "qrmtb", "dmt","nixafin_v3_payout"].includes(product))
     return (
       <>
         Name: {optional2 || "NA"}<br />

@@ -25,6 +25,7 @@ function productName(name) {
   else if (name === 'fundrequest') productName = 'POS Request';
 
   else if (name === 'premiumpg7') productName = 'Premium 6';
+  else if(name==="nixafin_v3_payout") productName = 'Payout 2';
 
   else productName = name.toUpperCase();
   return productName;
