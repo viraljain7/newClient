@@ -169,7 +169,7 @@ export const TRANSACTION_COLUMNS = [
               border: '1px solid #ddd',
               cursor: 'pointer'
             }}
-            onClick={() => window.open(import.meta.env.VITE_IMG_URL + row.screenshot, '_blank')}
+            onClick={() => window.open(import.meta.env.VITE_IMG_URL + row.slip, '_blank')}
           />
         ) : (
           <Typography variant="body2" color="text.secondary">
